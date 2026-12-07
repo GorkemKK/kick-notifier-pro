@@ -16,12 +16,12 @@
 
 ---
 
-## Statistics & Highlights
+## Highlights
 
 - Built with **TypeScript**, **React 18** and **Electron**
 - Native Windows desktop notifications
 - Background auto-update system
-- Concurrent Web Worker Pool architecture for blazingly fast API polling
+- Pool of 3 hidden Electron BrowserWindows with a FIFO request queue for API polling
 
 ---
 
@@ -29,7 +29,7 @@
 
 Many Kick users miss streams from their favorite creators because they either forget to check or don't want to rely on bloated browser extensions. 
 
-**Kick Notifier Pro** was built to solve this problem. It provides lightweight, real-time desktop notifications without requiring a browser to be open. It sits quietly in your system tray and alerts you the exact moment your favorite streamer goes live.
+**Kick Notifier Pro** was built to solve this problem. It provides lightweight, near real-time desktop notifications without requiring a browser to be open. It sits quietly in your system tray and alerts you the moment your favorite streamer goes live.
 
 ---
 
@@ -89,12 +89,16 @@ Get the latest version and start tracking your favorite streamers immediately!
 
 ## Architecture
 
-The app uses a **Concurrent Web Worker Pool Mechanism** to fetch data from Kick's API securely without triggering Cloudflare blocks, while reusing a limited pool of background windows to prevent out-of-memory (OOM) errors and drastically speed up synchronization.
+Plain HTTP clients are often blocked by Cloudflare when calling Kick's API. To avoid this, the app loads the API endpoints inside hidden Electron BrowserWindows, which run a real Chromium session with a persistent cookie partition.
+
+Requests go through a module-level **FIFO queue** and are distributed to a **pool of up to 3 hidden BrowserWindows**. Each window handles one request at a time, is marked busy while working and is reused for the next queued request. Limiting the pool size keeps memory usage under control, and each request has a 15 second timeout.
 
 ```mermaid
 graph TD;
-    Kick_API[Kick.com API] --> |Fetches Status| Background_Window[Hidden Electron Window];
-    Background_Window --> |Parses JSON| Main_Process[Electron Main Process];
+    Queue[FIFO Request Queue] --> |Next request| Pool[Pool of 3 Hidden BrowserWindows];
+    Pool --> |Loads Kick API page| Kick_API[Kick.com API];
+    Kick_API --> |JSON response| Pool;
+    Pool --> |Parsed result| Main_Process[Electron Main Process];
     Main_Process --> |Checks Rules| Notification_Engine[Native Windows Toast];
     Main_Process --> |Sends IPC| React_UI[React / Vite Frontend];
 ```
@@ -125,12 +129,15 @@ graph TD;
 ```text
 kick-notifier-pro/
 ├── electron/
-│   ├── main.ts        # Main Electron process & Auto-Updater
+│   ├── main.ts        # Main Electron process, tray & Auto-Updater
+│   ├── api.ts         # BrowserWindow pool & FIFO request queue
+│   ├── store.ts       # Persistent settings
 │   └── preload.ts     # IPC bridge
 ├── public/
 │   └── assets/        # Icons and sounds
 ├── src/
 │   ├── components/    # React components (Modals, Toasts)
+│   ├── locales.ts     # EN / TR translations
 │   ├── App.tsx        # Main React Entry
 │   └── index.css      # Tailwind config & styling
 └── package.json       # Dependencies & Build config
