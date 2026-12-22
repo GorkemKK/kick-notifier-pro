@@ -98,17 +98,14 @@ Get the latest version and start tracking your favorite streamers immediately!
 ## Screenshots
 
 <div align="center">
-  <img width="986" height="686" alt="image" src="https://github.com/user-attachments/assets/0b73f43d-7e9f-4cb2-a199-b6cdeee2534b" />
+  <img src="docs/screenshots/main.png" alt="Kick Notifier Pro v2.0.0 — Streamers" width="900" />
 </div>
 
-<details>
-<summary>Click to see more screenshots</summary>
-<br>
-  <img width="990" height="689" alt="image" src="https://github.com/user-attachments/assets/219dc7ce-89e4-4cc6-a180-4d5fc4659362" />
-  <img width="989" height="686" alt="image" src="https://github.com/user-attachments/assets/ae23fbbc-c6cd-4e20-8657-f773aca0e354" />
-  <img width="991" height="695" alt="image" src="https://github.com/user-attachments/assets/abaa5a3e-eff4-457d-bb39-d152abf070df" />
-  <img width="994" height="689" alt="image" src="https://github.com/user-attachments/assets/9091fc3d-721a-4fcd-963e-fe9d9c41e0e5" />
-</details>
+<br />
+
+<div align="center">
+  <img src="docs/screenshots/settings.png" alt="Kick Notifier Pro v2.0.0 — Settings & Auto-Updater" width="900" />
+</div>
 
 ---
 
