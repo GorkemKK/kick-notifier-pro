@@ -1,195 +1,105 @@
 <div align="center">
-  <img src="public/logo.png" alt="Kick Notifier Pro Logo" width="120" />
+  <img src="public/logo.png" alt="Kick Notifier Pro Logo" width="110" />
 
   # Kick Notifier Pro
 
-  *Lightweight Windows desktop app that monitors Kick streamers and sends instant, focus-safe notifications when they go live.*
+  A lightweight Windows app that notifies you when your favorite Kick streamers go live, without keeping a browser open.
 
-  [Download Latest Release](https://github.com/GorkemKK/kick-notifier-pro/releases/latest) | [Report Bug](https://github.com/GorkemKK/kick-notifier-pro/issues) | [Request Feature](https://github.com/GorkemKK/kick-notifier-pro/issues)
+  [Download Latest Release](https://github.com/GorkemKK/kick-notifier-pro/releases/latest) · [Report a Bug](https://github.com/GorkemKK/kick-notifier-pro/issues)
 
   <br />
 
   ![Tauri v2](https://img.shields.io/badge/Tauri_v2-24C8DB?style=for-the-badge&logo=tauri&logoColor=white)
   ![Rust](https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white)
   ![React](https://img.shields.io/badge/React_18-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-  ![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)
-  ![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)
+  ![Windows](https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)
+  ![License](https://img.shields.io/badge/MIT-yellow?style=for-the-badge)
 </div>
-
----
-
-## v2.0.0 Performance & Architecture Leap
-
-Migrated from **Electron** to **Tauri v2 + Native Rust** while preserving the exact React + Tailwind + Framer Motion UI.
-
-| Metric | Electron (v1.1.8) | Tauri v2 + Rust (v2.0.0) |
-| :--- | :---: | :---: |
-| **Idle RAM (in system tray)** | ~150–300+ MB | **~12.8 MB Working Set** (**~2.6 MB Private**) |
-| **WebView2 processes in tray** | 4–5 Chromium processes | **0** *(window destroyed on close)* |
-| **Executable / Disk size** | ~372 MB unpacked / ~100 MB setup | **~6.6 MB single `.exe`** |
-| **Hidden browser workers** | 3 always-open `BrowserWindow`s | **0** *(native Rust `curl.exe` HTTP/JSON)* |
-
----
 
 ## Why?
 
-Many Kick users miss streams from their favorite creators because they either forget to check or don't want to rely on bloated browser extensions or heavy Electron apps.
+I don't want to keep a browser open just to find out when a streamer I follow goes live. So I built a small desktop app that sits quietly in the system tray and uses as little RAM as possible.
 
-**Kick Notifier Pro v2** sits quietly in your system tray consuming **~12.8 MB RAM**, monitors your tracked channels in Rust, and alerts you the instant a streamer goes live — **without ever Alt+Tabbing or stealing focus from fullscreen games**.
+The app started out on Electron, which worked fine, but sitting at 150-300 MB in the background defeated the whole point. With v2.0.0, I moved the backend to Tauri v2 and Rust while keeping the same UI. Now it idles around 12.8 MB in the tray and ships as a single 6.6 MB executable.
 
----
+## v1.1.8 (Electron) vs v2.0.0 (Tauri + Rust)
 
-## Features
+| | v1.1.8 (Electron) | v2.0.0 (Tauri v2 + Rust) |
+| :--- | :---: | :---: |
+| Idle RAM in tray | ~150-300 MB | ~12.8 MB working set (~2.6 MB private) |
+| WebView2 / browser processes in tray | 4-5 | 0 (window is closed completely) |
+| Size | ~372 MB unpacked (~100 MB setup) | ~6.6 MB single `.exe` |
 
-| Feature | Status |
-| :--- | :---: |
-| **Live Stream Detection (Rust background poller)** | ✅ |
-| **Zero-Focus-Steal Transparent Toast (Fullscreen/Game-Safe)** | ✅ |
-| **Transient (5s, Top-Most) & Persistent Notification Styles** | ✅ |
-| **10 Custom Embedded Notification Sounds + Trash SFX (`rodio`)** | ✅ |
-| **GitHub Releases Auto-Updater (Background + Manual)** | ✅ |
-| **System Tray Integration (Destroys WebView2 on Close)** | ✅ |
-| **Glassmorphism UI & Dynamic Sorting** | ✅ |
-| **Verified Channel Badges & Follower Counts** | ✅ |
-| **Live Search Auto-Suggestions (with stale-request guard)** | ✅ |
-| **Streamer Muting & Remembered Mute History** | ✅ |
-| **Single-Instance Protection** | ✅ |
-| **Automatic Config Migration from v1.x (Electron)** | ✅ |
-| **Windows Startup (`--tray` silent launch)** | ✅ |
-| **Bilingual Support** | EN / TR |
+## What it does
 
----
+Monitors the Kick streamers you add and alerts you when they go live.
 
-## Download
+Notifications appear in the bottom-right corner with a transparent dark card. They are set up not to steal focus or Alt+Tab you out of fullscreen games. You can pick between a 5-second popup and a persistent card that stays on your desktop until you click or close it.
 
-Get the latest version and start tracking your favorite streamers immediately!
+Comes with 10 notification sounds and a trash sound effect when you remove a streamer, all embedded inside the `.exe` and played through Rust (`rodio`).
 
-[**Download Latest Windows Release (.exe)**](https://github.com/GorkemKK/kick-notifier-pro/releases/latest)
+When you close the window, the WebView2 instance is destroyed so only the tiny Rust tray process stays running. Clicking the tray icon brings the window right back.
 
-> [!NOTE]
-> **Windows SmartScreen Warning**
-> Since this is an open-source project without a paid code signing certificate, Windows Defender SmartScreen might show a blue warning saying "Windows protected your PC" on the first launch. Simply click **More info** -> **Run anyway**. This is completely normal for indie open-source apps.
+Also includes live search suggestions, verified badges, follower counts, sorting, per-streamer muting (with mute memory), single-instance protection, silent Windows startup (`--tray`), EN/TR language support, and built-in updates from GitHub Releases.
 
----
-
-## What Changed in v2.0.0
-
-### Removed Unnecessary Code
-- Removed broken **Kick account linking / OAuth / CDP debugger network interception / following-page DOM scraping** (`kick-login-sync`, `kick-logout`, `kick-sync-results`).
-- Removed **3 always-open hidden Chromium worker `BrowserWindow`s** and renderer-side `setInterval` polling.
-- Removed Electron IPC/preload boilerplate, `electron-builder`, `electron-store`, and `electron-updater` dependencies.
-
-### Bug Fixes & Hardening
-- **Wrong streamer race fixed:** Eliminated reused hidden `BrowserWindow` reading stale JSON from previous channels.
-- **Search JS injection fixed:** Replaced `executeJavaScript('fetch(...${query}...)')` with native Rust HTTP requests and strict slug/URL validation.
-- **IPC listener leak fixed:** Replaced Electron's broken `on()`/`off()` wrapper with Tauri event `listen()` + proper `unlisten()` cleanup.
-- **Polling overwrite race fixed:** Rust owns `config.json` and `state.json` atomically; adding, muting, or removing a channel during a poll cycle can no longer be overwritten.
-- **`checkInterval` 32-bit overflow fixed:** Clamped polling interval to `1–60` minutes.
-- **`followers_count` string parsing fixed:** Handles Kick v2 returning numeric fields as JSON strings.
-- **Delete sound (`macemptytrash.mp3`) fixed:** Re-encoded the mislabeled MP4/AAC file to a genuine MP3 and added a unit test decoding all 11 embedded sounds.
-- **Tray reopen / WebView2 deadlock fixed:** Created windows off the UI event handler thread with atomic guards and natural `close()` teardown.
-- **Transparent toast background fixed:** Enabled `.transparent(true)`, `.shadow(false)`, and RGBA `(0,0,0,0)` background on the toast window.
-- **Game-safe notifications:** Applied Win32 `WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW` + `SW_SHOWNOACTIVATE` so fullscreen apps and games never lose focus.
-- **Single-instance lock & safe updates:** Added `tauri-plugin-single-instance` and a GitHub Releases updater restricted strictly to `https://github.com/GorkemKK/kick-notifier-pro/releases/download/*.exe`.
-- **UI polish:** Wider 2-column card grid on `1000–1279px` windows, avatar `onError` fallbacks, null-safe `toLocaleString()`, React `ErrorBoundary`, and proper `useRef` timer cleanup.
-
----
+If you were on v1.x (Electron), your streamers and settings are imported automatically on first launch.
 
 ## Screenshots
 
 <div align="center">
-  <img src="docs/screenshots/main.png" alt="Kick Notifier Pro v2.0.0 — Streamers" width="900" />
+  <img src="docs/screenshots/main.png" alt="Streamers" width="880" />
 </div>
 
 <br />
 
 <div align="center">
-  <img src="docs/screenshots/settings.png" alt="Kick Notifier Pro v2.0.0 — Settings & Auto-Updater" width="900" />
+  <img src="docs/screenshots/settings.png" alt="Settings" width="880" />
 </div>
 
----
+## Download
 
-## Architecture
+Grab the latest `kick-notifier.exe` from the [Releases page](https://github.com/GorkemKK/kick-notifier-pro/releases/latest) and run it. No installer needed.
 
-```mermaid
-graph TD;
-    Kick_API[Kick.com API v2] --> |Native curl.exe JSON| Rust_Poller[Rust Background Poller];
-    Rust_Poller --> |Atomic JSON| Store["%APPDATA%/kick-notifier/"];
-    Rust_Poller --> |Offline -> Live| Toast[No-Focus Transparent Toast];
-    Rust_Poller --> |Embedded MP3| Rodio[Rodio Audio Engine];
-    Rust_Poller -.-> |streamers-updated event| WebView["React UI (Destroyed When Closed)"];
-    Tray[System Tray Icon] --> |Click: Spawn On-Demand| WebView;
-    Updater[GitHub Releases Updater] --> |HTTPS API| GitHub[GitHub Releases];
-```
+Note on Windows SmartScreen: because this is an open-source project without a paid code-signing certificate, Windows might show a "Windows protected your PC" warning on the first launch. Click **More info** and then **Run anyway**.
 
----
+## How it works
 
-## Tech Stack
+The Rust backend checks Kick's v2 API directly using `curl.exe` on your chosen interval (1 to 60 minutes) and saves state atomically to `%APPDATA%\kick-notifier\`. Account linking from v1.x was removed since it isn't needed for public channel checks and caused issues.
 
-**Frontend:** TypeScript, React 18, TailwindCSS, Framer Motion, Lucide Icons, Vite
-**Backend:** Tauri v2, Rust, `rodio` (embedded MP3 playback), `windows-sys` (`WS_EX_NOACTIVATE` toast), `winreg` (autostart), `tauri-plugin-single-instance`
+When a streamer transitions from offline to live and isn't muted, Rust opens a small transparent toast window with `WS_EX_NOACTIVATE` and `SW_SHOWNOACTIVATE` and plays the selected sound.
 
----
+The auto-updater checks GitHub Releases directly (no `latest.yml` needed), validates that the download comes from this repo's release URLs, and handles both setup installers and single portable `.exe` replacements.
 
-## Project Structure
+## Building from source
 
-```text
-kick-notifier-pro/
-├── src/                      # React + Tailwind + Framer Motion UI
-│   ├── components/
-│   │   ├── NotificationToast.tsx
-│   │   └── SettingsModal.tsx
-│   ├── App.tsx
-│   ├── locales.ts
-│   └── main.tsx
-├── src-tauri/                # Native Rust backend
-│   ├── assets/               # Embedded icons & MP3 sounds
-│   ├── capabilities/
-│   ├── icons/
-│   ├── src/
-│   │   ├── autostart.rs      # Windows HKCU Run (--tray)
-│   │   ├── config.rs         # Atomic config/state & v1.x auto-import
-│   │   ├── i18n.rs           # TR/EN translations
-│   │   ├── kick.rs           # Kick v2 channel & search client
-│   │   ├── main.rs           # Tauri setup, tray & IPC commands
-│   │   ├── notify.rs         # No-focus transparent toast window
-│   │   ├── poller.rs         # Background polling & backoff loop
-│   │   ├── sound.rs          # Rodio embedded MP3 player
-│   │   └── updater.rs        # GitHub Releases auto-updater
-│   ├── Cargo.toml
-│   └── tauri.conf.json
-├── public/                   # Frontend public assets
-└── package.json
-```
-
----
-
-## Development
-
-Prerequisites: **Node.js**, **Rust (`rustup`)**, and **Visual Studio C++ Build Tools** (Windows).
+You need Node.js, Rust (`rustup`), and Visual Studio C++ Build Tools on Windows.
 
 ```bash
-# 1. Clone the repository
 git clone https://github.com/GorkemKK/kick-notifier-pro.git
 cd kick-notifier-pro
-
-# 2. Install frontend dependencies
 npm install
+```
 
-# 3. Run unit tests (Rust)
+Run tests:
+
+```bash
 cd src-tauri && cargo test && cd ..
+```
 
-# 4. Run in development mode
+Run in dev mode:
+
+```bash
 npx tauri dev
+```
 
-# 5. Build single portable release executable
+Build the standalone `.exe`:
+
+```bash
 npx tauri build --no-bundle
 ```
 
-Output binary: `src-tauri/target/release/kick-notifier.exe`
-
----
+The built binary will be at `src-tauri/target/release/kick-notifier.exe`.
 
 ## License
 
-This project is open-source and available under the [MIT License](LICENSE). Feel free to fork, modify, and improve it!
+MIT License. See [LICENSE](LICENSE) for details.
