@@ -16,13 +16,13 @@
   ![License](https://img.shields.io/badge/MIT-yellow?style=for-the-badge)
 </div>
 
-## Why?
+### Why?
 
 I don't want to keep a browser open just to find out when a streamer I follow goes live. So I built a small desktop app that sits quietly in the system tray and uses as little RAM as possible.
 
 The app started out on Electron, which worked fine, but sitting at 150-300 MB in the background defeated the whole point. With v2.0.0, I moved the backend to Tauri v2 and Rust while keeping the same UI. Now it idles around 12.8 MB in the tray and ships as a single 6.6 MB executable.
 
-## v1.1.8 (Electron) vs v2.0.0 (Tauri + Rust)
+### v1.1.8 (Electron) vs v2.0.0 (Tauri + Rust)
 
 | | v1.1.8 (Electron) | v2.0.0 (Tauri v2 + Rust) |
 | :--- | :---: | :---: |
@@ -30,7 +30,7 @@ The app started out on Electron, which worked fine, but sitting at 150-300 MB in
 | WebView2 / browser processes in tray | 4-5 | 0 (window is closed completely) |
 | Size | ~372 MB unpacked (~100 MB setup) | ~6.6 MB single `.exe` |
 
-## What it does
+### What it does
 
 Monitors the Kick streamers you add and alerts you when they go live.
 
@@ -44,7 +44,7 @@ Also includes live search suggestions, verified badges, follower counts, sorting
 
 If you were on v1.x (Electron), your streamers and settings are imported automatically on first launch.
 
-## Screenshots
+### Screenshots
 
 <div align="center">
   <img src="docs/screenshots/main.png" alt="Streamers" width="880" />
@@ -56,13 +56,13 @@ If you were on v1.x (Electron), your streamers and settings are imported automat
   <img src="docs/screenshots/settings.png" alt="Settings" width="880" />
 </div>
 
-## Download
+### Download
 
 Grab the latest `kick-notifier.exe` from the [Releases page](https://github.com/GorkemKK/kick-notifier-pro/releases/latest) and run it. No installer needed.
 
 Note on Windows SmartScreen: because this is an open-source project without a paid code-signing certificate, Windows might show a "Windows protected your PC" warning on the first launch. Click **More info** and then **Run anyway**.
 
-## How it works
+### How it works
 
 The Rust backend checks Kick's v2 API directly using `curl.exe` on your chosen interval (1 to 60 minutes) and saves state atomically to `%APPDATA%\kick-notifier\`. Account linking from v1.x was removed since it isn't needed for public channel checks and caused issues.
 
@@ -70,7 +70,7 @@ When a streamer transitions from offline to live and isn't muted, Rust opens a s
 
 The auto-updater checks GitHub Releases directly (no `latest.yml` needed), validates that the download comes from this repo's release URLs, and handles both setup installers and single portable `.exe` replacements.
 
-## Building from source
+### Building from source
 
 You need Node.js, Rust (`rustup`), and Visual Studio C++ Build Tools on Windows.
 
@@ -100,6 +100,6 @@ npx tauri build --no-bundle
 
 The built binary will be at `src-tauri/target/release/kick-notifier.exe`.
 
-## License
+### License
 
 MIT License. See [LICENSE](LICENSE) for details.
