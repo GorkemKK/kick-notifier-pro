@@ -15,7 +15,14 @@ dist-ssr
 .DS_Store
 Thumbs.db
 
-# Electron
+# Rust / Tauri build outputs
+src-tauri/target/
+src-tauri/gen/
+*.msi
+*.nsis
+*.sig
+
+# Legacy Electron build outputs
 dist-electron/
 release/
 *.exe

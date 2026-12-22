@@ -1,0 +1,32 @@
+[package]
+name = "kick-notifier"
+version = "2.0.0"
+edition = "2021"
+description = "Kick Notifier Pro (Tauri v2 + Rust backend)"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rodio = { version = "0.20", default-features = false, features = ["symphonia-mp3"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+winreg = "0.55"
+open = "5"
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

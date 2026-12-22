@@ -1,81 +1,32 @@
 {
-    "name": "kick-notifier-pro",
-    "private": true,
-    "version": "1.1.8",
-    "main": "dist-electron/main.js",
-    "description": "Premium Kick Notification App",
-    "author": "GorkemKK",
-    "license": "MIT",
-    "repository": {
-        "type": "git",
-        "url": "https://github.com/GorkemKK/kick-notifier-pro.git"
-    },
-    "bugs": {
-        "url": "https://github.com/GorkemKK/kick-notifier-pro/issues"
-    },
-    "keywords": ["kick", "streamer", "notification", "electron", "desktop"],
-    "homepage": "./",
-    "build": {
-        "appId": "com.kicknotifier.pro",
-        "productName": "Kick Notifier Pro",
-        "asar": true,
-        "win": {
-            "target": [
-                "nsis"
-            ],
-            "icon": "public/favicon.ico",
-            "artifactName": "Kick-Notifier-Pro-Setup-${version}.${ext}"
-        },
-        "nsis": {
-            "oneClick": false,
-            "allowToChangeInstallationDirectory": true,
-            "createDesktopShortcut": true
-        },
-        "files": [
-            "dist/**/*",
-            "dist-electron/**/*",
-            "package.json"
-        ],
-        "directories": {
-            "output": "release"
-        },
-        "publish": {
-            "provider": "github",
-            "owner": "GorkemKK",
-            "repo": "kick-notifier-pro"
-        }
-    },
-    "scripts": {
-        "dev": "concurrently \"npm run dev:react\" \"npm run dev:electron\" \"wait-on tcp:5185 && npm start\"",
-        "dev:react": "vite --port 5185",
-        "dev:electron": "tsc -w -p tsconfig.electron.json",
-        "start": "tsc -p tsconfig.electron.json && set ELECTRON_RUN_AS_NODE=&& .\\node_modules\\electron\\dist\\electron.exe .",
-        "build": "tsc -p tsconfig.electron.json && vite build && electron-builder",
-        "preview": "vite preview"
-    },
-    "dependencies": {
-        "clsx": "^2.1.1",
-        "electron-store": "^8.2.0",
-        "electron-updater": "^6.8.9",
-        "framer-motion": "^10.18.0",
-        "lucide-react": "^0.292.0",
-        "react": "^18.2.0",
-        "react-dom": "^18.2.0",
-        "tailwind-merge": "^2.6.0"
-    },
-    "devDependencies": {
-        "@types/node": "^25.0.3",
-        "@types/react": "^18.2.37",
-        "@types/react-dom": "^18.2.15",
-        "@vitejs/plugin-react": "^4.2.0",
-        "autoprefixer": "^10.4.16",
-        "concurrently": "^9.2.1",
-        "electron": "^39.2.7",
-        "electron-builder": "^24.9.1",
-        "postcss": "^8.4.31",
-        "tailwindcss": "^3.3.5",
-        "typescript": "^5.2.2",
-        "vite": "^5.0.0",
-        "wait-on": "^9.0.3"
-    }
+  "name": "kick-notifier-tauri",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5185",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2",
+    "clsx": "^2.1.1",
+    "framer-motion": "^10.18.0",
+    "lucide-react": "^0.292.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "tailwind-merge": "^2.6.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "@types/react": "^18.2.37",
+    "@types/react-dom": "^18.2.15",
+    "@vitejs/plugin-react": "^4.2.0",
+    "autoprefixer": "^10.4.16",
+    "postcss": "^8.4.31",
+    "tailwindcss": "^3.3.5",
+    "typescript": "^5.2.2",
+    "vite": "^5.0.0"
+  }
 }
